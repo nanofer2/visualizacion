@@ -130,25 +130,37 @@ En Windows:
 mi_entorno\Scripts\activate
 ```
 
-### 2. Instalar las dependencias
+### 2. Instalar las librerías
+
+El archivo `requirements.txt` contiene las dependencias externas del proyecto:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configurar las variables de entorno
+Esto instala **PyMySQL**, **python-dotenv** y **NumPy**. Si prefieres instalarlas individualmente:
 
-Crear un archivo `.env` en la raíz del proyecto:
+```bash
+pip install PyMySQL python-dotenv numpy
+```
+
+`tkinter` y `ttk` forman parte de la biblioteca estándar de Python y no se instalan con `pip`. En algunas distribuciones de Linux puede ser necesario instalar el paquete del sistema `python3-tk`.
+
+### 3. Configurar el archivo `.env`
+
+En la raíz del proyecto, crea un archivo llamado `.env` con las variables que utiliza la aplicación:
 
 ```env
-MYSQL_ADDON_HOST=host_mysql
-MYSQL_ADDON_DB=nombre_base_datos
-MYSQL_ADDON_USER=usuario_mysql
-MYSQL_ADDON_PASSWORD=contrasena_mysql
+MYSQL_ADDON_HOST=tu_host_mysql
+MYSQL_ADDON_DB=nombre_de_tu_base_de_datos
+MYSQL_ADDON_USER=tu_usuario_mysql
+MYSQL_ADDON_PASSWORD=define_este_valor_localmente
 MYSQL_ADDON_PORT=3306
 ```
 
-> **Importante:** no publiques credenciales reales en GitHub, README o archivos compartidos. Agrega `.env` al `.gitignore`.
+Reemplaza los valores de ejemplo con los datos de conexión entregados por el proveedor de MySQL. La contraseña debe configurarse únicamente en el `.env` local; no la incluyas en el README ni en capturas o archivos compartidos. El puerto es `3306` por defecto; `visor_mysql_tkinter.py` también lo usa como valor predeterminado si no se define.
+
+El archivo `.env` está excluido mediante `.gitignore`. No publiques ni compartas ese archivo: contiene credenciales de acceso a la base de datos.
 
 ## Ejecución
 
