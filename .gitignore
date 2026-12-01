@@ -1,1 +1,5 @@
 .env
+.env
+mi_entorno/
+__pycache__/
+*.py[cod]
